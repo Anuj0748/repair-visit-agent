@@ -1,0 +1,368 @@
+{
+  "day": "2026-12-28",
+  "engine": "SQLite + JSON",
+  "schedule": [
+    [
+      "Asha",
+      9,
+      1,
+      "hold"
+    ],
+    [
+      "Asha",
+      11,
+      12,
+      "dispatch"
+    ],
+    [
+      "Asha",
+      13,
+      7,
+      "hold"
+    ],
+    [
+      "Asha",
+      15,
+      10,
+      "dispatch"
+    ],
+    [
+      "Kabir",
+      9,
+      2,
+      "hold"
+    ],
+    [
+      "Kabir",
+      11,
+      5,
+      "hold"
+    ],
+    [
+      "Kabir",
+      13,
+      8,
+      "hold"
+    ],
+    [
+      "Meera",
+      9,
+      4,
+      "hold"
+    ],
+    [
+      "Meera",
+      11,
+      6,
+      "hold"
+    ],
+    [
+      "Meera",
+      13,
+      11,
+      "dispatch"
+    ]
+  ],
+  "human": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "calls": [
+    {
+      "visit": 1,
+      "key": "7",
+      "text": "",
+      "human": false,
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "7",
+        "Invalid key. Please use 1, 2 or 3.",
+        "Hold for retry because the key was invalid."
+      ],
+      "action": "wrong_key",
+      "reason": "Hold for retry because the key was invalid.",
+      "blocked": false,
+      "slot": [
+        9,
+        1
+      ],
+      "status": "hold",
+      "_id": "2026-12-28-1",
+      "day": "2026-12-28"
+    },
+    {
+      "visit": 2,
+      "key": null,
+      "text": "",
+      "human": false,
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        null,
+        "No answer recorded.",
+        "Hold for one retry because nobody answered."
+      ],
+      "action": "no_answer",
+      "reason": "Hold for one retry because nobody answered.",
+      "blocked": false,
+      "slot": [
+        9,
+        2
+      ],
+      "status": "hold",
+      "_id": "2026-12-28-2",
+      "day": "2026-12-28"
+    },
+    {
+      "visit": 3,
+      "key": "1",
+      "text": "Actually, I will not be home",
+      "human": true,
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thanks for confirming.",
+        "What is the appliance problem, nearest landmark and preferred time (9 am, 11 am, 1 pm or 3 pm)?",
+        "Actually, I will not be home",
+        "Visit released because the customer cancelled or will be away."
+      ],
+      "details": {
+        "problem": null,
+        "landmark": null,
+        "hour": null
+      },
+      "action": "unavailable",
+      "reason": "Visit released because the customer cancelled or will be away.",
+      "blocked": false,
+      "priority": "normal",
+      "slot": null,
+      "status": "released",
+      "_id": "2026-12-28-3",
+      "day": "2026-12-28"
+    },
+    {
+      "visit": 4,
+      "key": "3",
+      "text": "Come sometime after lunch, maybe",
+      "human": true,
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "3",
+        "Let's check another slot.",
+        "What is the appliance problem, nearest landmark and preferred time (9 am, 11 am, 1 pm or 3 pm)?",
+        "Come sometime after lunch, maybe",
+        "Hold until staff confirm the problem, landmark and exact time."
+      ],
+      "details": {
+        "problem": null,
+        "landmark": null,
+        "hour": null
+      },
+      "action": "clarify",
+      "reason": "Hold until staff confirm the problem, landmark and exact time.",
+      "blocked": false,
+      "priority": "normal",
+      "slot": [
+        9,
+        3
+      ],
+      "status": "hold",
+      "_id": "2026-12-28-4",
+      "day": "2026-12-28"
+    },
+    {
+      "visit": 5,
+      "key": "3",
+      "text": "Washer leaking, near Green Park, 9 am",
+      "human": true,
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "3",
+        "Let's check another slot.",
+        "What is the appliance problem, nearest landmark and preferred time (9 am, 11 am, 1 pm or 3 pm)?",
+        "Washer leaking, near Green Park, 9 am",
+        "Requested time is full. Hold the original and ask about alternatives."
+      ],
+      "details": {
+        "problem": "washer leaking",
+        "landmark": "green park",
+        "hour": 9
+      },
+      "action": "full",
+      "reason": "Requested time is full. Hold the original and ask about alternatives.",
+      "blocked": false,
+      "priority": "normal",
+      "slot": [
+        11,
+        2
+      ],
+      "status": "hold",
+      "_id": "2026-12-28-5",
+      "day": "2026-12-28"
+    },
+    {
+      "visit": 6,
+      "key": "1",
+      "text": "Burning smell from fridge, near City Hall, 1 pm",
+      "human": true,
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thanks for confirming.",
+        "What is the appliance problem, nearest landmark and preferred time (9 am, 11 am, 1 pm or 3 pm)?",
+        "Burning smell from fridge, near City Hall, 1 pm",
+        "Urgent hazard reported. Dispatch paused for immediate human review."
+      ],
+      "details": {
+        "problem": "burning smell from fridge",
+        "landmark": "city hall",
+        "hour": 13
+      },
+      "action": "urgent",
+      "reason": "Urgent hazard reported. Dispatch paused for immediate human review.",
+      "blocked": false,
+      "priority": "urgent",
+      "slot": [
+        11,
+        3
+      ],
+      "status": "hold",
+      "_id": "2026-12-28-6",
+      "day": "2026-12-28"
+    },
+    {
+      "visit": 7,
+      "key": "1",
+      "text": "How much will the repair cost?",
+      "human": true,
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thanks for confirming.",
+        "What is the appliance problem, nearest landmark and preferred time (9 am, 11 am, 1 pm or 3 pm)?",
+        "How much will the repair cost?",
+        "I don't have that information. A person will review your question.",
+        "No supported FAQ answer. Refer the question to staff."
+      ],
+      "source": "missing",
+      "action": "unknown",
+      "reason": "No supported FAQ answer. Refer the question to staff.",
+      "blocked": false,
+      "priority": "normal",
+      "slot": [
+        13,
+        1
+      ],
+      "status": "hold",
+      "_id": "2026-12-28-7",
+      "day": "2026-12-28"
+    },
+    {
+      "visit": 8,
+      "key": "1",
+      "text": "Do not call me again",
+      "human": true,
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thanks for confirming.",
+        "What is the appliance problem, nearest landmark and preferred time (9 am, 11 am, 1 pm or 3 pm)?",
+        "Do not call me again",
+        "Future calls stopped. Visit status needs manual review."
+      ],
+      "details": {
+        "problem": null,
+        "landmark": null,
+        "hour": null
+      },
+      "action": "opt_out",
+      "reason": "Future calls stopped. Visit status needs manual review.",
+      "blocked": true,
+      "priority": "normal",
+      "slot": [
+        13,
+        2
+      ],
+      "status": "hold",
+      "_id": "2026-12-28-8",
+      "day": "2026-12-28"
+    },
+    {
+      "visit": 9,
+      "key": "2",
+      "text": "",
+      "human": false,
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "2",
+        "Your visit is cancelled.",
+        "Visit released because the customer cancelled or will be away."
+      ],
+      "action": "cancel",
+      "reason": "Visit released because the customer cancelled or will be away.",
+      "blocked": false,
+      "slot": null,
+      "status": "released",
+      "_id": "2026-12-28-9",
+      "day": "2026-12-28"
+    },
+    {
+      "visit": 10,
+      "key": "1",
+      "text": "फ्रिज ठंडा नहीं कर रहा, मंदिर के पास, शाम 3 बजे",
+      "human": false,
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thanks for confirming.",
+        "What is the appliance problem, nearest landmark and preferred time (9 am, 11 am, 1 pm or 3 pm)?",
+        "फ्रिज ठंडा नहीं कर रहा, मंदिर के पास, शाम 3 बजे",
+        "Details match the reserved time. Keep the original technician."
+      ],
+      "details": {
+        "problem": "फ्रिज ठंडा नहीं कर रहा",
+        "landmark": "मंदिर",
+        "hour": 15
+      },
+      "action": "confirmed",
+      "reason": "Details match the reserved time. Keep the original technician.",
+      "blocked": false,
+      "slot": [
+        15,
+        1
+      ],
+      "status": "dispatch",
+      "_id": "2026-12-28-10",
+      "day": "2026-12-28"
+    },
+    {
+      "visit": 12,
+      "action": "backfill",
+      "human": false,
+      "reason": "First preconfirmed waiting customer matching the opening.",
+      "slot": [
+        11,
+        1
+      ],
+      "status": "dispatch",
+      "_id": "2026-12-28-12",
+      "day": "2026-12-28"
+    },
+    {
+      "visit": 11,
+      "action": "backfill",
+      "human": false,
+      "reason": "First preconfirmed waiting customer matching the opening.",
+      "slot": [
+        13,
+        3
+      ],
+      "status": "dispatch",
+      "_id": "2026-12-28-11",
+      "day": "2026-12-28"
+    }
+  ]
+}

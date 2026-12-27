@@ -1,0 +1,6 @@
+[
+ {"id":"F1","terms":["inspection fee","visit fee","visit charge","जांच शुल्क","विजिट चार्ज"],"answer":"The inspection visit costs INR 299. Parts and labour are extra."},
+ {"id":"F2","terms":["cleaning fee","cleaning cost","सफाई शुल्क"],"answer":"Basic filter cleaning costs INR 150 in addition to the visit fee."},
+ {"id":"F3","terms":["time slots","visit times","समय स्लॉट"],"answer":"Visits start at 9 am, 11 am, 1 pm or 3 pm IST and last up to two hours."},
+ {"id":"F4","terms":["payment methods","pay by","भुगतान"],"answer":"We accept cash or UPI after service."}
+]
