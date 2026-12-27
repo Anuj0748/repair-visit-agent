@@ -1,5 +1,6 @@
 """Explicit opt-in: publish only the two synthetic runs, never interactive input."""
 import os, time, uuid
+os.environ.setdefault("LANGSMITH_ENDPOINT","https://aws.api.smith.langchain.com")
 os.environ["LANGSMITH_TRACING"]="true"
 os.environ["LANGSMITH_PROJECT"]="repair-visit-demo"
 from langsmith import Client
