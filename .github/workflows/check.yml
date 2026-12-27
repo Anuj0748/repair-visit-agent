@@ -1,0 +1,39 @@
+name: Verify repair workflow
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        description: Publish two synthetic LangSmith traces
+        default: false
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: fixture
+        ports: ['5432:5432']
+      mongo:
+        image: mongo:7
+        ports: ['27017:27017']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest -v
+      - run: python run.py --graph --live
+        env:
+          DATABASE_URL: postgresql://postgres:fixture@localhost:5432/postgres
+          MONGO_URL: mongodb://localhost:27017
+      - if: github.event_name == 'workflow_dispatch' && inputs.publish
+        run: python traces.py
+        env:
+          LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
